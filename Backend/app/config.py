@@ -91,7 +91,10 @@ class Settings(BaseSettings):
 
     @property
     def upload_path(self) -> Path:
-        p = Path(self.upload_dir)
+        target = self.upload_dir
+        if os.environ.get("VERCEL") and target == "./uploads":
+            target = "/tmp/mahsul_uploads"
+        p = Path(target)
         p.mkdir(parents=True, exist_ok=True)
         return p
 

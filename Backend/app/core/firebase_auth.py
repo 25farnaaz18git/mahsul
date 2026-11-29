@@ -27,9 +27,10 @@ def initialize_firebase() -> None:
         return  # Already initialized
 
     cred_path = settings.google_application_credentials
+    cred_json = os.environ.get("FIREBASE_SERVICE_ACCOUNT_JSON", "").strip()
     project_id = settings.firebase_project_id
 
-    if not cred_path and not project_id:
+    if not cred_path and not cred_json and not project_id:
         logger.warning(
             "Firebase credentials not configured. "
             "Set GOOGLE_APPLICATION_CREDENTIALS and FIREBASE_PROJECT_ID in .env"
@@ -37,7 +38,12 @@ def initialize_firebase() -> None:
         return
 
     try:
-        if cred_path and os.path.exists(cred_path):
+        import json
+        raw_json = cred_json or (cred_path if cred_path.strip().startswith("{") else "")
+        if raw_json:
+            cred = credentials.Certificate(json.loads(raw_json))
+            _firebase_app = firebase_admin.initialize_app(cred)
+        elif cred_path and os.path.exists(cred_path):
             cred = credentials.Certificate(cred_path)
             _firebase_app = firebase_admin.initialize_app(cred)
         elif project_id:
