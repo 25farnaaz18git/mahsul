@@ -1,0 +1,63 @@
+services:
+  - type: web
+    name: mahsul-api
+    runtime: python
+    rootDir: Backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: waitress-serve --host=0.0.0.0 --port=$PORT run:app
+    healthCheckPath: /health
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: FIREBASE_PROJECT_ID
+        value: mahsul-d3f9d
+      - key: GOOGLE_APPLICATION_CREDENTIALS
+        value: /etc/secrets/firebase-adminsdk.json
+      - key: DATABASE_URL
+        fromDatabase:
+          name: mahsul-db
+          property: connectionString
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: GEMINI_API_KEY_1
+        sync: false
+      - key: GEMINI_API_KEY_2
+        sync: false
+      - key: GEMINI_API_KEY_3
+        sync: false
+      - key: ELEVENLABS_API_KEY
+        sync: false
+
+  - type: web
+    name: mahsul-web
+    runtime: static
+    rootDir: Frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_BASE_URL
+        fromService:
+          type: web
+          name: mahsul-api
+          property: host
+      - key: VITE_FIREBASE_API_KEY
+        sync: false
+      - key: VITE_FIREBASE_AUTH_DOMAIN
+        sync: false
+      - key: VITE_FIREBASE_PROJECT_ID
+        value: mahsul-d3f9d
+      - key: VITE_FIREBASE_APP_ID
+        sync: false
+
+databases:
+  - name: mahsul-db
+    plan: free
+    databaseName: mahsul_db
+    user: mahsul_app

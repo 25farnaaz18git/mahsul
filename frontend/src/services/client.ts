@@ -1,10 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
 import { auth, useSession } from "./session";
 import i18n from "../locales";
+const rawBase = (import.meta.env.VITE_API_BASE_URL || "").trim();
+const normalizedBase =
+  rawBase && !/^https?:\/\//i.test(rawBase) && !rawBase.startsWith("/")
+    ? `https://${rawBase}`
+    : rawBase;
 const root =
-  (import.meta.env.VITE_API_BASE_URL || "")
-    .replace(/\/+$/, "")
-    .replace(/\/api\/v1$/, "") + "/api/v1";
+  normalizedBase.replace(/\/+$/, "").replace(/\/api\/v1$/, "") + "/api/v1";
 export class ApiError extends Error {
   constructor(
     public status: number,
