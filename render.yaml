@@ -5,7 +5,7 @@ services:
     rootDir: Backend
     plan: free
     buildCommand: pip install -r requirements.txt
-    startCommand: waitress-serve --host=0.0.0.0 --port=$PORT run:app
+    startCommand: python run.py
     healthCheckPath: /health
     envVars:
       - key: PYTHON_VERSION
