@@ -80,9 +80,13 @@ class Settings(BaseSettings):
     @field_validator("database_url", mode="before")
     @classmethod
     def build_db_url(cls, v: str, info) -> str:
-        # Allow explicit DATABASE_URL override; otherwise build from components
-        if v and v != "postgresql+psycopg://mahsul_app:mahsul_pass@localhost:5432/mahsul_db":
-            return v
+        # Normalize Render/Neon/Supabase postgres:// or postgresql:// URLs to psycopg v3
+        if isinstance(v, str):
+            v = v.strip()
+            if v.startswith("postgres://"):
+                return "postgresql+psycopg://" + v[len("postgres://"):]
+            if v.startswith("postgresql://"):
+                return "postgresql+psycopg://" + v[len("postgresql://"):]
         return v
 
     @property
