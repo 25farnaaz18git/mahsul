@@ -1,0 +1,3 @@
+# Frontend surfaces
+
+Landing retains the pinned field journal and its original educational system illustrations. Language.tsx and locales/ provide shared language selection and the English, Hindi and Arabic catalogs. Workspace.tsx gates the dashboard on Firebase identity and the Flask profile. Overview.tsx shows farm records, cycle labels, observations and analysis coverage. FarmSection.tsx renders the detailed system view. Tour.tsx positions Mazra around actual controls and remembers tour preferences by profile and role. Copilot.tsx uses the shared browser audio controller and the backend voice endpoints. FieldTools.tsx, Records.tsx, Community.tsx and Planner.tsx contain the operational and planning workflows.

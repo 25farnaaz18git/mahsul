@@ -1,0 +1,454 @@
+.history-controls,
+.life-line,
+.diagnostic,
+.harvest,
+.brief-sheets,
+.intelligence-brief nav,
+.brief-header,
+.planner-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.brief-header {
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.brief-header small {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #3f6350;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.history-controls {
+  padding: 10px 0 20px;
+  font-size: 13px;
+}
+
+.history-controls > a {
+  margin-inline-start: auto;
+  padding: 8px 13px;
+  color: #f0f7dc;
+  background: #245441;
+  border-radius: 30px;
+}
+
+.history-controls select {
+  margin-inline: 4px;
+}
+
+.growth-cover {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(95deg, #0b2e1feb, #18362855),
+    url("/images/hydroponic-interior.webp") center 52% / cover;
+  border-radius: 22px 22px 3px 3px;
+  padding: clamp(24px, 4vw, 54px);
+  color: #f3f8de;
+}
+
+.growth-cover-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.stage-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(240, 247, 220, 0.16);
+  border: 1px solid rgba(240, 247, 220, 0.3);
+  font-size: 12px;
+}
+
+.growth-cover h2,
+.harvest h2 {
+  font-size: clamp(32px, 5vw, 64px);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 1.12;
+  margin-bottom: 6px;
+}
+
+.life-line {
+  background: #eff8e6c4;
+  border: 1px solid #fff8;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  border-radius: 0 0 18px 18px;
+}
+
+.life-line > div {
+  flex: 1;
+  min-width: 120px;
+  display: grid;
+  gap: 6px;
+  border-inline-start: 2px solid #9bb69f;
+  padding-inline-start: 10px;
+  opacity: 0.72;
+}
+
+.life-line > div.is-past {
+  border-inline-start-color: #4b8662;
+  opacity: 0.9;
+}
+
+.life-line > div.is-current {
+  border-inline-start-color: #1f5c3e;
+  border-inline-start-width: 3px;
+  opacity: 1;
+}
+
+.range-matrix {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 10px;
+}
+
+.range-matrix > div,
+.intel-reading {
+  display: grid;
+  align-content: center;
+  gap: 5px;
+  padding: 14px;
+  background: #eaf6e494;
+  border: 1px solid #fffb;
+  border-radius: 14px;
+}
+
+.range-cell.is-ok {
+  border-color: rgba(46, 125, 86, 0.35);
+}
+
+.range-cell.is-warn {
+  background: rgba(254, 243, 214, 0.72);
+  border-color: rgba(196, 122, 34, 0.45);
+}
+
+.status-pill {
+  display: inline-block;
+  width: fit-content;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.status-pill.is-ok {
+  background: #d3eedb;
+  color: #1c5b3b;
+}
+
+.status-pill.is-warn {
+  background: #fce4be;
+  color: #8a4b08;
+}
+
+.status-pill.is-muted {
+  background: #e3ebe1;
+  color: #556b5c;
+}
+
+.range-matrix small,
+.intel-reading small,
+.life-line small {
+  color: #456250;
+  font-size: 11px;
+}
+
+.range-matrix b,
+.intel-reading strong {
+  font-size: 21px;
+  font-weight: 580;
+}
+
+.range-matrix span {
+  font-size: 12px;
+}
+
+.event-stream {
+  max-height: 260px;
+  overflow: auto;
+  margin-top: 10px;
+}
+
+.event-stream > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px;
+  border-bottom: 1px solid #69896b4d;
+  font-size: 13px;
+}
+
+.health-dial {
+  height: 125px;
+  width: 125px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: repeating-conic-gradient(
+      transparent 0deg 8deg,
+      #dae8db 8deg 10deg
+    ),
+    conic-gradient(#40865d var(--score), #b4c8b8 0);
+  border-radius: 50%;
+}
+
+.health-dial b {
+  display: grid;
+  place-items: center;
+  width: 93px;
+  height: 93px;
+  background: #ecf5e5;
+  border-radius: 50%;
+  font-size: 28px;
+}
+
+.field-app .harvest {
+  justify-content: space-between;
+  background: linear-gradient(100deg, #224c38, #477957);
+  color: #f1f8dc;
+}
+
+.harvest .intel-reading {
+  color: #153626;
+  background: #e2f0d8;
+}
+
+.briefing-stack {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.planner-groups {
+  display: grid;
+  gap: 14px;
+}
+
+.planner-group h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.urgency-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.urgency-dot.urgent { background: #c53b2c; }
+.urgency-dot.today { background: #d4881e; }
+.urgency-dot.monitor { background: #2c8266; }
+.urgency-dot.routine { background: #6b8876; }
+
+.intelligence-brief details {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.36);
+  border: 1px solid rgba(110, 145, 118, 0.25);
+  margin-bottom: 6px;
+}
+
+.intelligence-brief details.is-done {
+  opacity: 0.65;
+}
+
+.intelligence-brief details summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-weight: 500;
+}
+
+.done-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-style: normal;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #d3eedb;
+  color: #1c5b3b;
+}
+
+.planner-detail {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(110, 145, 118, 0.22);
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.cycle-progress-list {
+  display: grid;
+  gap: 14px;
+}
+
+.cycle-progress-item {
+  display: grid;
+  gap: 6px;
+}
+
+.progress-track {
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(136, 168, 145, 0.28);
+  overflow: hidden;
+}
+
+.progress-track > div {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #3a8b64, #205c43);
+}
+
+.engine-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.engine-hub-card {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px;
+  border-radius: 16px;
+  background: rgba(239, 248, 232, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.engine-hub-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(18, 56, 37, 0.08);
+}
+
+.engine-hub-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #22543d;
+  color: #eff7dc;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.engine-hub-card strong {
+  display: block;
+  font-size: 15px;
+}
+
+.engine-hub-card p {
+  font-size: 12px;
+  opacity: 0.8;
+  margin: 2px 0 4px;
+}
+
+.engine-hub-card small {
+  font-size: 11px;
+  font-weight: 600;
+  color: #21593f;
+}
+
+.missing-hint {
+  display: grid;
+  gap: 4px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(254, 243, 214, 0.58);
+  margin: 6px 0;
+  font-size: 12px;
+}
+
+.alert-mini-row,
+.alert-detail-card {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(110, 145, 118, 0.25);
+  margin-bottom: 8px;
+}
+
+.sev-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: capitalize;
+  background: #fce4be;
+  color: #8a4b08;
+}
+
+.sev-badge.critical,
+.sev-badge.high {
+  background: #fad4d0;
+  color: #8c1d13;
+}
+
+.care-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.care-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.muted-note {
+  opacity: 0.78;
+  font-size: 13px;
+}
+
+@media (max-width: 700px) {
+  .history-controls {
+    gap: 6px;
+  }
+  .history-controls > a {
+    margin-inline-start: 0;
+  }
+  .life-line {
+    padding: 12px;
+  }
+  .diagnostic {
+    gap: 10px;
+  }
+  .health-dial {
+    width: 90px;
+    height: 90px;
+  }
+  .health-dial b {
+    width: 65px;
+    height: 65px;
+  }
+}

@@ -1,0 +1,192 @@
+.farm-illustration {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  color: #224a37;
+  isolation: isolate;
+}
+.fi-plate {
+  position: relative;
+  overflow: hidden;
+  background: #eaf0e3;
+  border-radius: inherit;
+}
+.fi-svg,
+.fi-mist {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5/3;
+}
+.fi-mist {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--fi-layer);
+}
+.fi-assembly {
+  opacity: var(--fi-layer);
+}
+.fi-leaf-growth {
+  transform: scale(var(--fi-leaf-size, 1));
+  transform-origin: center bottom;
+  transform-box: fill-box;
+}
+.fi-root-growth {
+  transform: scaleY(var(--fi-root-size, 1));
+  transform-origin: top;
+  transform-box: fill-box;
+}
+.fi-probes {
+  opacity: var(--fi-sensor);
+}
+.fi-flow,
+.fi-return {
+  animation: fi-water-current 2.1s linear infinite;
+  animation-play-state: var(--fi-motion, paused);
+}
+.fi-return {
+  animation-direction: reverse;
+  animation-duration: 3s;
+}
+.fi-no-flow .fi-flow,
+.fi-no-flow .fi-return {
+  animation: none;
+  opacity: 0;
+}
+.fi-no-flow .fi-pump-lamp {
+  fill: #9aa59b;
+}
+@keyframes fi-water-current {
+  to {
+    stroke-dashoffset: -39;
+  }
+}
+.fi-target {
+  cursor: pointer;
+  outline: none;
+}
+.fi-target:focus-visible .fi-zone-cap,
+.fi-zone:hover .fi-zone-cap {
+  stroke: #224a36;
+  stroke-width: 2.8;
+}
+.fi-target:focus-visible .fi-probe-bg,
+.fi-target:focus-visible > rect,
+.fi-target:hover .fi-probe-bg {
+  stroke: #143f2e;
+  stroke-width: 2;
+}
+.fi-probe-wire,
+.fi-pointer {
+  fill: none;
+  stroke: #748e7e;
+  stroke-width: 0.8;
+}
+.fi-probe-wire {
+  opacity: 0.66;
+  pointer-events: none;
+}
+.fi-probe-active .fi-probe-wire {
+  stroke: #307d65;
+  stroke-width: 1.4;
+  opacity: 1;
+}
+.fi-pin {
+  stroke: #f4f8ea;
+  stroke-width: 1;
+  fill: #6a9078;
+}
+.fi-probe-active .fi-pin,
+.fi-indicator {
+  fill: #36765b;
+}
+.fi-warning .fi-indicator,
+.fi-warning .fi-pin {
+  fill: #aa702d;
+}
+.fi-probe-bg {
+  stroke: #a6bcaa;
+  stroke-width: 0.8;
+  fill: #f2f5e9;
+}
+.fi-probe-active .fi-probe-bg {
+  fill: #244e3d;
+  stroke: #244e3d;
+}
+.fi-probe-text,
+.fi-figure-label,
+.fi-projection,
+.fi-ztext {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+}
+.fi-probe-text,
+.fi-figure-label {
+  fill: #395b45;
+  pointer-events: none;
+}
+.fi-probe-active .fi-probe-text {
+  fill: #f0f6e5;
+}
+.fi-probe-active .fi-indicator {
+  fill: #cade9e;
+}
+.fi-probe-active.fi-warning .fi-indicator {
+  fill: #efbc6a;
+}
+.fi-projection {
+  fill: #647f67;
+  letter-spacing: 1.3px;
+}
+.fi-figure-label {
+  font-size: 10px;
+}
+.fi-ztext {
+  font-size: 9.5px;
+}
+.fi-mobile-probes {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fi-flow,
+  .fi-return {
+    animation: none !important;
+  }
+}
+@media (max-width: 620px) {
+  .farm-illustration:not(.fi-compact) .fi-mobile-probes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    background: #c6d3bf;
+    border-top: 1px solid #becbb6;
+  }
+  .fi-mobile-probes button {
+    font:
+      500 10px/1.35 "IBM Plex Mono",
+      monospace;
+    color: #536b55;
+    padding: 8px 7px;
+    background: #eef3e8;
+    text-align: left;
+    border: none;
+    border-radius: 0;
+    min-height: 46px;
+  }
+  .fi-mobile-probes button span {
+    display: block;
+    margin-top: 1px;
+    font-size: 11px;
+    color: #244a35;
+  }
+  .fi-mobile-probes button[aria-pressed="true"] {
+    background: #d7e9d2;
+    box-shadow: inset 0 2px #387557;
+  }
+  .fi-mobile-probes button:focus-visible {
+    outline: 2px solid #275c44;
+    outline-offset: -2px;
+  }
+}

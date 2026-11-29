@@ -1,0 +1,9 @@
+# Frontend integration
+
+The implementation follows Backend/FRONTEND_INTEGRATION.md, Backend/docs/openapi.json, the local Postman collection and Flask route serializers. The central request client in src/services/client.ts obtains a Firebase ID token for each protected call, handles JSON envelopes and binary downloads, supports cancellation and adds the selected language. VITE_API_BASE_URL optionally overrides the same-origin proxy. Browser credentials in firebase-web.ts identify the public web application.
+
+GET /me and /farms determine account and farm scope. Farm creation, cycles, manual observations, resource events, CSV preview, mapping, confirmation, data export, analytics, alerts, recommendations, scenarios and yield use their respective Flask routes. The farm diagram is conceptual. The public journal's illustrative readings are isolated from operational components.
+
+AgriCopilot creates a farm-scoped conversation with /chat/sessions and posts reviewed text to /chat/messages. /media/transcribe accepts multipart audio. /voice/synthesize returns audio/mpeg. /voice/status reports configured capabilities. The browser does not select a provider model or voice ID. The local integration guide specifies Scribe v2. Provider access, voice quality and pronunciation need verification in an authenticated session. Backend-generated free text retains its returned language.
+
+The ROI planner computes one-cycle cash scenarios solely from the grower's assumptions. It includes stepped equipment capacity, whole-farm and per-acre costs, yield scenarios, break-even calculations and crop comparisons. Actual financial ledgers, consented community publishing, anonymous benchmarks and restricted government aggregates need backend contracts. The current server role enumeration contains farmer, researcher and administrator. Farm portfolios use only the memberships returned by Flask. Government access cannot be assigned by registration. No new backend was added.

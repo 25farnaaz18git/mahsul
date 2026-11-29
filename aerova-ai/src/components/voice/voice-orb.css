@@ -1,0 +1,111 @@
+.av-voice-orb {
+  --voice-energy: 0;
+  --orb-tone: #35a587;
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: min(100%, 18rem);
+  aspect-ratio: 1;
+  flex: none;
+  margin-inline: auto;
+  pointer-events: none;
+  color: var(--orb-tone);
+}
+.av-orb-glass,
+.av-orb-scope {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.av-orb-glass {
+  transform: scale(calc(1 + var(--voice-energy) * 0.022));
+  transform-origin: 50% 49%;
+  transition: filter 0.36s ease;
+}
+.av-orb-scope {
+  pointer-events: none;
+}
+.av-orb-shadow {
+  position: absolute;
+  left: 17%;
+  right: 17%;
+  bottom: 6%;
+  height: 9%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    rgba(10, 72, 53, 0.4),
+    rgba(30, 111, 76, 0.12) 45%,
+    transparent 72%
+  );
+  filter: blur(3px);
+}
+.av-orb-refraction {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: av-lens-breathe 9s ease-in-out infinite alternate;
+}
+.av-orb-process-track,
+.av-orb-process-arc {
+  opacity: 0;
+  transform-origin: 130px 127px;
+}
+.av-voice-orb[data-state="thinking"] .av-orb-process-track,
+.av-voice-orb[data-state="transcribing"] .av-orb-process-track {
+  opacity: 0.2;
+}
+.av-voice-orb[data-state="thinking"] .av-orb-process-arc,
+.av-voice-orb[data-state="transcribing"] .av-orb-process-arc {
+  opacity: 0.86;
+  animation: av-optical-turn 2.9s linear infinite;
+}
+.av-voice-orb[data-state="transcribing"] .av-orb-process-arc {
+  stroke-dasharray: 12 9 12 9 12 637;
+  animation-duration: 3.8s;
+}
+.av-voice-orb[data-state="speaking"] .av-orb-glass {
+  filter: hue-rotate(7deg) saturate(1.08);
+}
+.av-voice-orb[data-state="paused"] .av-orb-glass {
+  filter: saturate(0.6);
+}
+.av-voice-orb[data-state="error"] .av-orb-glass {
+  filter: hue-rotate(-32deg) saturate(0.56);
+}
+.av-voice-orb[data-state="error"] .av-orb-process-track {
+  color: #a86637;
+  opacity: 0.8;
+}
+.av-voice-orb[data-state="paused"] .av-orb-refraction,
+.av-voice-orb[data-state="error"] .av-orb-refraction,
+.av-voice-orb:not([data-visible="yes"]) * {
+  animation-play-state: paused;
+}
+@keyframes av-lens-breathe {
+  from {
+    transform: translate(-0.8px, 1.1px) rotate(-1.3deg);
+  }
+  to {
+    transform: translate(0.9px, -0.4px) rotate(1.25deg);
+  }
+}
+@keyframes av-optical-turn {
+  from {
+    transform: rotate(-92deg);
+  }
+  to {
+    transform: rotate(268deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .av-voice-orb * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .av-orb-glass {
+    transform: none;
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/((?!assets/|images/|mark.svg).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

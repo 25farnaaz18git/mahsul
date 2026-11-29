@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root {
+  font-family: "Inter Variable", Inter, Arial, sans-serif;
+  color: #18261d;
+  background: #f3f4eb;
+  font-synthesis: none;
+  font-optical-sizing: auto;
+  --mono: "IBM Plex Mono", monospace;
+  --heading: "Manrope Variable", Manrope, sans-serif;
+  --lime: #d3f39c;
+  --forest: #112519;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+button,
+a,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+a,
+select {
+  touch-action: manipulation;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #88a64a;
+  outline-offset: 3px;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  color: inherit;
+}
+svg {
+  flex-shrink: 0;
+}
+button,
+input,
+select,
+textarea {
+  border-radius: 0;
+}
+button {
+  background: transparent;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+button {
+  border: 0;
+}
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+a,
+button {
+  transition:
+    background-color 0.18s,
+    color 0.18s,
+    border-color 0.18s;
+}
+::selection {
+  background: #c6ef92;
+  color: #163923;
+}
+.skip {
+  position: fixed;
+  left: 12px;
+  top: -80px;
+  z-index: 90;
+  background: white;
+  color: #163923;
+  padding: 12px;
+}
+.skip:focus {
+  top: 8px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font: 750 23px/1 var(--heading);
+  letter-spacing: -1.2px;
+  white-space: nowrap;
+}
+.brand > svg {
+  width: 38px;
+  height: 36px;
+  color: var(--lime);
+}
+.magnetic {
+  display: inline-flex;
+}
+.skeleton {
+  min-height: 140px;
+  border-radius: 8px;
+  background: linear-gradient(
+    100deg,
+    #c8d1c666 25%,
+    #e6eadd99 50%,
+    #c8d1c666 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+.route-loading {
+  min-height: 100svh;
+  background: #101a13;
+  display: grid;
+  place-content: center;
+  color: #d6e8c9;
+  font: 15px var(--mono);
+  gap: 14px;
+}
+.route-loading .skeleton {
+  min-height: 3px;
+  width: 200px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
