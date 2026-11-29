@@ -1,0 +1,72 @@
+{
+  "generated_at": "2026-11-28T11:15:11.211096+00:00",
+  "D4_Red_Batavia_Harvest": {
+    "rows": 385,
+    "columns": [
+      "treatment",
+      "tower_position",
+      "longest_leaf_mm",
+      "widest_leaf_mm",
+      "head_width_mm",
+      "leaf_number",
+      "overall_fw_g",
+      "yield_component_fw_g",
+      "yield_component_dw_g",
+      "tower_id",
+      "crop",
+      "cultivar",
+      "system_type",
+      "age_days"
+    ],
+    "missing_pct": {
+      "treatment": 0.0,
+      "tower_position": 0.0,
+      "longest_leaf_mm": 0.0,
+      "widest_leaf_mm": 0.0,
+      "head_width_mm": 0.0,
+      "leaf_number": 0.0,
+      "overall_fw_g": 0.0,
+      "yield_component_fw_g": 0.0,
+      "yield_component_dw_g": 0.26,
+      "tower_id": 0.0,
+      "crop": 0.0,
+      "cultivar": 0.0,
+      "system_type": 0.0,
+      "age_days": 0.0
+    },
+    "treatment_counts": {
+      "Treatment_2": 130,
+      "Control": 130,
+      "Treatment_1": 125
+    },
+    "yield_fw_g_summary": {
+      "mean": 52.23,
+      "std": 14.72,
+      "min": 16.8,
+      "median": 50.7,
+      "max": 119.3
+    },
+    "by_treatment_mean_fw_g": {
+      "Control": 51.9,
+      "Treatment_1": 51.97,
+      "Treatment_2": 52.8
+    }
+  },
+  "D7_Aeroponic_Microclimate": {
+    "rows": 55,
+    "columns": [
+      "Chamber",
+      "Interval",
+      "Start_date",
+      "End_date",
+      "Mean_air_temperature_C",
+      "Mean_relative_humidity_pct",
+      "Vapour_pressure_deficit_kPa",
+      "N_records_temperature",
+      "N_records_humidity"
+    ],
+    "vpd_kpa_mean": 1.498,
+    "temp_c_mean": 24.35,
+    "rh_pct_mean": 50.7
+  }
+}

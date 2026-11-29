@@ -1,0 +1,1438 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "ma\u1e25\u1e63\u016bl (\u0645\u062d\u0635\u0648\u0644) API",
+    "version": "1.0.0",
+    "description": "Smarter Hydroponics & Aeroponics for Water Scarce Regions \u2014 DATANYX 2026 Problem Statement 1801."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8000",
+      "description": "Local Development"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "FirebaseBearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "Firebase ID Token (JWT)"
+      }
+    }
+  },
+  "paths": {
+    "/api/v1/alerts": {
+      "get": {
+        "summary": "GET /api/v1/alerts",
+        "operationId": "get_analytics_list_alerts",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/alerts/{alert_id}": {
+      "patch": {
+        "summary": "PATCH /api/v1/alerts/{alert_id}",
+        "operationId": "patch_analytics_acknowledge_alert",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/analytics/{analysis_id}": {
+      "get": {
+        "summary": "GET /api/v1/analytics/{analysis_id}",
+        "operationId": "get_analytics_get_analysis",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/analytics/latest": {
+      "get": {
+        "summary": "GET /api/v1/analytics/latest",
+        "operationId": "get_analytics_get_latest_analytics",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/analytics/run": {
+      "post": {
+        "summary": "POST /api/v1/analytics/run",
+        "operationId": "post_analytics_run_analytics",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/atlas/layers": {
+      "get": {
+        "summary": "GET /api/v1/atlas/layers",
+        "operationId": "get_regions_get_atlas_layers",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        }
+      }
+    },
+    "/api/v1/chat/messages": {
+      "post": {
+        "summary": "POST /api/v1/chat/messages",
+        "operationId": "post_chat_send_message",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/chat/sessions": {
+      "post": {
+        "summary": "POST /api/v1/chat/sessions",
+        "operationId": "post_chat_create_session",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/climate/simulate": {
+      "post": {
+        "summary": "POST /api/v1/climate/simulate",
+        "operationId": "post_regions_climate_simulate",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        }
+      }
+    },
+    "/api/v1/crop-profiles": {
+      "get": {
+        "summary": "GET /api/v1/crop-profiles",
+        "operationId": "get_farms_get_crop_profiles",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        }
+      }
+    },
+    "/api/v1/crops/match": {
+      "post": {
+        "summary": "POST /api/v1/crops/match",
+        "operationId": "post_regions_crop_match_endpoint",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        }
+      }
+    },
+    "/api/v1/datasets": {
+      "get": {
+        "summary": "GET /api/v1/datasets",
+        "operationId": "get_datasets_list_datasets",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        }
+      }
+    },
+    "/api/v1/drafts/{draft_id}": {
+      "patch": {
+        "summary": "PATCH /api/v1/drafts/{draft_id}",
+        "operationId": "patch_observations_update_draft",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/drafts/{draft_id}/confirm": {
+      "post": {
+        "summary": "POST /api/v1/drafts/{draft_id}/confirm",
+        "operationId": "post_observations_confirm_draft",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/farms": {
+      "get": {
+        "summary": "GET /api/v1/farms",
+        "operationId": "get_farms_list_farms",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "POST /api/v1/farms",
+        "operationId": "post_farms_create_farm",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/farms/{farm_id}": {
+      "get": {
+        "summary": "GET /api/v1/farms/{farm_id}",
+        "operationId": "get_farms_get_farm",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      },
+      "patch": {
+        "summary": "PATCH /api/v1/farms/{farm_id}",
+        "operationId": "patch_farms_update_farm",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/farms/{farm_id}/cycles": {
+      "get": {
+        "summary": "GET /api/v1/farms/{farm_id}/cycles",
+        "operationId": "get_farms_list_cycles",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "POST /api/v1/farms/{farm_id}/cycles",
+        "operationId": "post_farms_create_cycle",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/farms/{farm_id}/datasets": {
+      "get": {
+        "summary": "GET /api/v1/farms/{farm_id}/datasets",
+        "operationId": "get_imports_list_farm_datasets",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/farms/{farm_id}/datasets/export": {
+      "get": {
+        "summary": "GET /api/v1/farms/{farm_id}/datasets/export",
+        "operationId": "get_imports_export_farm_dataset",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/geotwin/simulate": {
+      "post": {
+        "summary": "POST /api/v1/geotwin/simulate",
+        "operationId": "post_regions_geotwin_simulate",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/harvests": {
+      "post": {
+        "summary": "POST /api/v1/harvests",
+        "operationId": "post_interventions_record_harvest",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/imports/{job_id}/confirm": {
+      "post": {
+        "summary": "POST /api/v1/imports/{job_id}/confirm",
+        "operationId": "post_imports_confirm_import",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/imports/{job_id}/errors": {
+      "get": {
+        "summary": "GET /api/v1/imports/{job_id}/errors",
+        "operationId": "get_imports_get_import_errors",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/imports/{job_id}/mapping": {
+      "patch": {
+        "summary": "PATCH /api/v1/imports/{job_id}/mapping",
+        "operationId": "patch_imports_update_mapping",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/imports/{job_id}/preview": {
+      "get": {
+        "summary": "GET /api/v1/imports/{job_id}/preview",
+        "operationId": "get_imports_get_preview",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/imports/{job_id}/status": {
+      "get": {
+        "summary": "GET /api/v1/imports/{job_id}/status",
+        "operationId": "get_imports_get_import_status",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/imports/csv": {
+      "post": {
+        "summary": "POST /api/v1/imports/csv",
+        "operationId": "post_imports_upload_csv",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/imports/template": {
+      "get": {
+        "summary": "GET /api/v1/imports/template",
+        "operationId": "get_imports_get_template",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        }
+      }
+    },
+    "/api/v1/interventions": {
+      "post": {
+        "summary": "POST /api/v1/interventions",
+        "operationId": "post_interventions_create_intervention",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      },
+      "get": {
+        "summary": "GET /api/v1/interventions",
+        "operationId": "get_interventions_list_interventions",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/interventions/{intervention_id}/outcomes": {
+      "post": {
+        "summary": "POST /api/v1/interventions/{intervention_id}/outcomes",
+        "operationId": "post_interventions_record_outcome",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/me": {
+      "get": {
+        "summary": "GET /api/v1/me",
+        "operationId": "get_auth_get_me",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      },
+      "patch": {
+        "summary": "PATCH /api/v1/me",
+        "operationId": "patch_auth_update_me",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/media/{media_id}": {
+      "get": {
+        "summary": "GET /api/v1/media/{media_id}",
+        "operationId": "get_media_get_media",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/media/analyze": {
+      "post": {
+        "summary": "POST /api/v1/media/analyze",
+        "operationId": "post_media_analyze_media",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/media/transcribe": {
+      "post": {
+        "summary": "POST /api/v1/media/transcribe",
+        "operationId": "post_media_transcribe",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/media/upload": {
+      "post": {
+        "summary": "POST /api/v1/media/upload",
+        "operationId": "post_media_upload_media",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/models": {
+      "get": {
+        "summary": "GET /api/v1/models",
+        "operationId": "get_models_list_models",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        }
+      }
+    },
+    "/api/v1/observations": {
+      "post": {
+        "summary": "POST /api/v1/observations",
+        "operationId": "post_observations_create_observation",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      },
+      "get": {
+        "summary": "GET /api/v1/observations",
+        "operationId": "get_observations_list_observations",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/observations/{obs_id}": {
+      "patch": {
+        "summary": "PATCH /api/v1/observations/{obs_id}",
+        "operationId": "patch_observations_update_observation",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/predictions/yield": {
+      "post": {
+        "summary": "POST /api/v1/predictions/yield",
+        "operationId": "post_predictions_predict_yield",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/recommendations": {
+      "get": {
+        "summary": "GET /api/v1/recommendations",
+        "operationId": "get_recommendations_list_recommendations",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/regions": {
+      "get": {
+        "summary": "GET /api/v1/regions",
+        "operationId": "get_regions_list_regions",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        }
+      }
+    },
+    "/api/v1/regions/{region_id}/air-quality": {
+      "get": {
+        "summary": "GET /api/v1/regions/{region_id}/air-quality",
+        "operationId": "get_regions_get_region_air_quality",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        }
+      }
+    },
+    "/api/v1/regions/{region_id}/climate": {
+      "get": {
+        "summary": "GET /api/v1/regions/{region_id}/climate",
+        "operationId": "get_regions_get_region_climate",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        }
+      }
+    },
+    "/api/v1/regions/{region_id}/profile": {
+      "get": {
+        "summary": "GET /api/v1/regions/{region_id}/profile",
+        "operationId": "get_regions_get_region_profile_endpoint",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        }
+      }
+    },
+    "/api/v1/regions/{region_id}/water-quality": {
+      "get": {
+        "summary": "GET /api/v1/regions/{region_id}/water-quality",
+        "operationId": "get_regions_get_region_water_quality",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        }
+      }
+    },
+    "/api/v1/regions/compare": {
+      "post": {
+        "summary": "POST /api/v1/regions/compare",
+        "operationId": "post_regions_compare_regions_endpoint",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        }
+      }
+    },
+    "/api/v1/scenarios/optimize": {
+      "post": {
+        "summary": "POST /api/v1/scenarios/optimize",
+        "operationId": "post_scenarios_optimize_endpoint",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/scenarios/run": {
+      "post": {
+        "summary": "POST /api/v1/scenarios/run",
+        "operationId": "post_scenarios_run_scenario_endpoint",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/voice/mascot/scripts": {
+      "get": {
+        "summary": "GET /api/v1/voice/mascot/scripts",
+        "operationId": "get_voice_list_mascot_scripts",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/voice/status": {
+      "get": {
+        "summary": "GET /api/v1/voice/status",
+        "operationId": "get_voice_voice_status",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/voice/synthesize": {
+      "post": {
+        "summary": "POST /api/v1/voice/synthesize",
+        "operationId": "post_voice_synthesize",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/weather": {
+      "get": {
+        "summary": "GET /api/v1/weather",
+        "operationId": "get_weather_get_weather",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearerAuth": []
+          }
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "GET /health",
+        "operationId": "get_health",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        }
+      }
+    },
+    "/ready": {
+      "get": {
+        "summary": "GET /ready",
+        "operationId": "get_ready",
+        "responses": {
+          "200": {
+            "description": "Successful response (`{data, meta}` envelope)"
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid Firebase ID token)"
+          },
+          "403": {
+            "description": "Forbidden (cross-farm or role access denied)"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        }
+      }
+    }
+  }
+}

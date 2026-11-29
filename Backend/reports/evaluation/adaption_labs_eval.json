@@ -1,0 +1,261 @@
+{
+  "dataset": "saudi_hydroponics_qa.csv (Adaption Labs synthetic)",
+  "offline_evaluation": {
+    "total_records": 1000,
+    "language_distribution": {
+      "ar": 372,
+      "en": 355,
+      "hi": 273
+    },
+    "detected_intents": {
+      "water": 166,
+      "ph_ec": 522,
+      "climate": 75,
+      "crop_stage": 116,
+      "yield": 71,
+      "general": 50
+    },
+    "formatting_and_sanitization_pass": 914,
+    "scientific_units_preserved": "936/937"
+  },
+  "live_gemini_evaluation": {
+    "sample_size": 9,
+    "passed": 7,
+    "avg_elapsed_sec": 5.73,
+    "cases": [
+      {
+        "id": "005bdbd2-3d6c-5dcf-b933-5346306b7601",
+        "language": "en",
+        "category": "ph_ec",
+        "crop": "cucumber",
+        "system_type": "dwc",
+        "city": "Riyadh",
+        "elapsed_sec": 37.82,
+        "response_mode": "gemini",
+        "sources": [
+          "Saudi Historical Climate (Riyadh)",
+          "Controlled-Environment Hydroponic & Aeroponic Reference Guidelines",
+          "University of Liverpool Red Batavia Nutrient Ratio Experiment (D4)"
+        ],
+        "checks": {
+          "gemini_mode": true,
+          "language_script_ok": true,
+          "no_raw_markdown": true,
+          "speech_text_non_empty": true,
+          "rag_sources_present": true,
+          "synthetic_isolated_from_rag": true
+        },
+        "all_passed": true,
+        "reply_preview": "Hello. Since your nitrate levels are within range, your cucumbers are likely facing a nutrient lockout. For your DWC system in Riyadh, you should check your root-zone pH first. To "
+      },
+      {
+        "id": "029e8b2e-48da-5cb3-8572-7d339cfd16df",
+        "language": "en",
+        "category": "water_management",
+        "crop": "lettuce",
+        "system_type": "hydroponics",
+        "city": "Riyadh",
+        "elapsed_sec": 1.75,
+        "response_mode": "gemini",
+        "sources": [
+          "CropProfile: lettuce",
+          "Saudi Historical Climate (Riyadh)",
+          "University of Bologna Water-Use Efficiency in Vertical Farms (D3)",
+          "University of Liverpool Red Batavia Nutrient Ratio Experiment (D4)"
+        ],
+        "checks": {
+          "gemini_mode": true,
+          "language_script_ok": true,
+          "no_raw_markdown": true,
+          "speech_text_non_empty": true,
+          "rag_sources_present": true,
+          "synthetic_isolated_from_rag": true
+        },
+        "all_passed": true,
+        "reply_preview": "Hello from AgriCopilot. For your lettuce in Riyadh, tip burn is often caused by high heat and low humidity, which are currently averaging 33.2°C and 26.1% RH. This environment prev"
+      },
+      {
+        "id": "47192ec0-9f37-5307-a3f4-3a88aea63f72",
+        "language": "en",
+        "category": "aeroponics",
+        "crop": "lettuce",
+        "system_type": "aeroponics",
+        "city": "Riyadh",
+        "elapsed_sec": 3.41,
+        "response_mode": "gemini",
+        "sources": [
+          "CropProfile: lettuce",
+          "Saudi Historical Climate (Riyadh)",
+          "University of Bologna Water-Use Efficiency in Vertical Farms (D3)",
+          "Eastern Province Groundwater Quality Statistics (Nature Sci Rep 2024)"
+        ],
+        "checks": {
+          "gemini_mode": true,
+          "language_script_ok": true,
+          "no_raw_markdown": true,
+          "speech_text_non_empty": true,
+          "rag_sources_present": true,
+          "synthetic_isolated_from_rag": true
+        },
+        "all_passed": true,
+        "reply_preview": "For your aeroponic system in Riyadh, managing chlorine is vital to protect sensitive roots from browning. While I cannot provide a specific chemical dosage for sodium thiosulfate f"
+      },
+      {
+        "id": "01517622-6e0c-5105-8784-8efdc3d193e3",
+        "language": "ar",
+        "category": "ph_ec",
+        "crop": "tomato",
+        "system_type": "aeroponics",
+        "city": "Riyadh",
+        "elapsed_sec": 2.05,
+        "response_mode": "gemini",
+        "sources": [
+          "CropProfile: tomato",
+          "Saudi Historical Climate (Riyadh)",
+          "Controlled-Environment Hydroponic & Aeroponic Reference Guidelines",
+          "University of Liverpool Red Batavia Nutrient Ratio Experiment (D4)"
+        ],
+        "checks": {
+          "gemini_mode": true,
+          "language_script_ok": true,
+          "no_raw_markdown": true,
+          "speech_text_non_empty": true,
+          "rag_sources_present": true,
+          "synthetic_isolated_from_rag": true
+        },
+        "all_passed": true,
+        "reply_preview": "أهلاً بك يا مزارعنا العزيز في الرياض. بناءً على بيانات نظامك، فإن درجة EC 2.0 mS/cm مناسبة جداً لمرحلة النمو الخضري للطماطم، حيث يتراوح النطاق المثالي بين 1.8 و 2.6 mS/cm.\n\nالترسبا"
+      },
+      {
+        "id": "020def6d-0094-5b3c-943b-1ac67fc6f84c",
+        "language": "ar",
+        "category": "climate",
+        "crop": "lettuce",
+        "system_type": "hydroponics",
+        "city": "Riyadh",
+        "elapsed_sec": 2.25,
+        "response_mode": "gemini",
+        "sources": [
+          "CropProfile: lettuce",
+          "Saudi Historical Climate (Riyadh)",
+          "University of Bologna Water-Use Efficiency in Vertical Farms (D3)",
+          "Eastern Province Groundwater Quality Statistics (Nature Sci Rep 2024)"
+        ],
+        "checks": {
+          "gemini_mode": true,
+          "language_script_ok": true,
+          "no_raw_markdown": true,
+          "speech_text_non_empty": true,
+          "rag_sources_present": true,
+          "synthetic_isolated_from_rag": true
+        },
+        "all_passed": true,
+        "reply_preview": "أهلاً بك يا مزارعنا العزيز في محصول. بالنسبة لنظام الهيدروبونيك في بيئة جافة مثل الرياض، فإن استهلاك المياه يعتمد على كفاءة النظام، حيث تستهلك الخضروات الورقية عادة ما بين 18 إلى 3"
+      },
+      {
+        "id": "05247a7b-a803-585e-8470-dce290859d96",
+        "language": "ar",
+        "category": "water_management",
+        "crop": "lettuce",
+        "system_type": "hydroponics",
+        "city": "Riyadh",
+        "elapsed_sec": 2.15,
+        "response_mode": "gemini",
+        "sources": [
+          "CropProfile: lettuce",
+          "Saudi Historical Climate (Riyadh)",
+          "University of Bologna Water-Use Efficiency in Vertical Farms (D3)",
+          "Eastern Province Groundwater Quality Statistics (Nature Sci Rep 2024)"
+        ],
+        "checks": {
+          "gemini_mode": true,
+          "language_script_ok": true,
+          "no_raw_markdown": true,
+          "speech_text_non_empty": true,
+          "rag_sources_present": true,
+          "synthetic_isolated_from_rag": true
+        },
+        "all_passed": true,
+        "reply_preview": "أهلاً بك يا مزارعنا العزيز في الرياض. لتقليل استهلاك المياه بنسبة 15% في نظام الهيدروبونيك، يعتبر التحول إلى الري المتقطع خياراً ذكياً. هذا التغيير يعزز نمو الجذور من خلال السماح ل"
+      },
+      {
+        "id": "017e26da-21c6-5879-8613-b7d7b189e5d8",
+        "language": "hi",
+        "category": "ph_ec",
+        "crop": "spinach",
+        "system_type": "aeroponics",
+        "city": "Riyadh",
+        "elapsed_sec": 1.95,
+        "response_mode": "gemini",
+        "sources": [
+          "CropProfile: spinach",
+          "Saudi Historical Climate (Riyadh)",
+          "University of Liverpool Red Batavia Nutrient Ratio Experiment (D4)",
+          "Eastern Province Groundwater Quality Statistics (Nature Sci Rep 2024)"
+        ],
+        "checks": {
+          "gemini_mode": true,
+          "language_script_ok": true,
+          "no_raw_markdown": true,
+          "speech_text_non_empty": true,
+          "rag_sources_present": true,
+          "synthetic_isolated_from_rag": true
+        },
+        "all_passed": true,
+        "reply_preview": "नमस्ते, रियाद की गर्मी में एरोपोनिक्स में पालक का जल्दी फूलना यानी बोल्टिंग अक्सर तापमान बढ़ने के कारण होता है। आपके सिस्टम में पानी का तापमान 16-22 °C के बीच रखना बहुत जरूरी है, क्"
+      },
+      {
+        "id": "064f65c3-001c-5879-b32b-73dd9b5aa6d7",
+        "language": "hi",
+        "category": "climate",
+        "crop": "strawberry",
+        "system_type": "hydroponics",
+        "city": "Riyadh",
+        "elapsed_sec": 0.19,
+        "response_mode": "local_fallback",
+        "sources": [
+          "CropProfile: strawberry",
+          "Saudi Historical Climate (Riyadh)",
+          "University of Bologna Water-Use Efficiency in Vertical Farms (D3)",
+          "Aeroponic Lettuce Airflow Trial — Mendonca et al. (D7)"
+        ],
+        "checks": {
+          "gemini_mode": false,
+          "language_script_ok": true,
+          "no_raw_markdown": true,
+          "speech_text_non_empty": true,
+          "rag_sources_present": true,
+          "synthetic_isolated_from_rag": true
+        },
+        "all_passed": false,
+        "reply_preview": "उपलब्ध डेटा के आधार पर: Crop profile (strawberry): ec 1-1.6 mS/cm, ec 1.5-2.2 mS/cm, ph 5.5-6.2, ec 1.2-2.2 mS/cm, water_temp 16-22 °C."
+      },
+      {
+        "id": "03627d86-6ab1-5d2c-8c0a-f20d10f2ee7e",
+        "language": "hi",
+        "category": "nutrient",
+        "crop": "lettuce",
+        "system_type": "hydroponics",
+        "city": "Riyadh",
+        "elapsed_sec": 0.04,
+        "response_mode": "local_fallback",
+        "sources": [
+          "CropProfile: lettuce",
+          "Saudi Historical Climate (Riyadh)",
+          "University of Bologna Water-Use Efficiency in Vertical Farms (D3)",
+          "University of Liverpool Red Batavia Nutrient Ratio Experiment (D4)"
+        ],
+        "checks": {
+          "gemini_mode": false,
+          "language_script_ok": true,
+          "no_raw_markdown": true,
+          "speech_text_non_empty": true,
+          "rag_sources_present": true,
+          "synthetic_isolated_from_rag": true
+        },
+        "all_passed": false,
+        "reply_preview": "उपलब्ध डेटा के आधार पर: Crop profile (lettuce): ec 0.6-1.1 mS/cm, ph 5.8-6.5, water_temp 18-23 °C, ec 1.2-1.8 mS/cm, ph 5.8-6.8."
+      }
+    ]
+  }
+}

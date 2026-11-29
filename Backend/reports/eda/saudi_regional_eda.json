@@ -1,0 +1,85 @@
+{
+  "generated_at": "2026-11-28T11:18:37.340509+00:00",
+  "climate_total_rows": 21918,
+  "air_quality_total_rows": 13968,
+  "cities": {
+    "Abha": {
+      "climate_days": 3653,
+      "temp_max_mean_c": 22.86,
+      "temp_max_abs_c": 32.4,
+      "temp_min_mean_c": 13.82,
+      "rh_mean_pct": 51.64,
+      "vpd_max_mean_kpa": 2.03,
+      "et0_mean_mm_day": 4.6,
+      "heat_days_gte_40c_total_10yr": 0,
+      "pm10_mean_ug_m3": 48.23,
+      "pm25_mean_ug_m3": 19.23,
+      "dust_mean_ug_m3": 64.0
+    },
+    "Dammam": {
+      "climate_days": 3653,
+      "temp_max_mean_c": 33.04,
+      "temp_max_abs_c": 48.4,
+      "temp_min_mean_c": 21.64,
+      "rh_mean_pct": 51.36,
+      "vpd_max_mean_kpa": 4.19,
+      "et0_mean_mm_day": 6.48,
+      "heat_days_gte_40c_total_10yr": 1065,
+      "pm10_mean_ug_m3": 85.14,
+      "pm25_mean_ug_m3": 43.79,
+      "dust_mean_ug_m3": 73.42
+    },
+    "Hail": {
+      "climate_days": 3653,
+      "temp_max_mean_c": 29.73,
+      "temp_max_abs_c": 44.1,
+      "temp_min_mean_c": 16.75,
+      "rh_mean_pct": 29.02,
+      "vpd_max_mean_kpa": 4.0,
+      "et0_mean_mm_day": 6.56,
+      "heat_days_gte_40c_total_10yr": 452,
+      "pm10_mean_ug_m3": 101.97,
+      "pm25_mean_ug_m3": 26.51,
+      "dust_mean_ug_m3": 158.85
+    },
+    "Jeddah": {
+      "climate_days": 3653,
+      "temp_max_mean_c": 32.58,
+      "temp_max_abs_c": 47.9,
+      "temp_min_mean_c": 24.52,
+      "rh_mean_pct": 61.76,
+      "vpd_max_mean_kpa": 2.84,
+      "et0_mean_mm_day": 5.97,
+      "heat_days_gte_40c_total_10yr": 29,
+      "pm10_mean_ug_m3": 72.01,
+      "pm25_mean_ug_m3": 36.2,
+      "dust_mean_ug_m3": 59.73
+    },
+    "Riyadh": {
+      "climate_days": 3653,
+      "temp_max_mean_c": 33.19,
+      "temp_max_abs_c": 47.6,
+      "temp_min_mean_c": 20.18,
+      "rh_mean_pct": 26.09,
+      "vpd_max_mean_kpa": 4.89,
+      "et0_mean_mm_day": 7.1,
+      "heat_days_gte_40c_total_10yr": 1174,
+      "pm10_mean_ug_m3": 1145.87,
+      "pm25_mean_ug_m3": 159.58,
+      "dust_mean_ug_m3": 2261.24
+    },
+    "Tabuk": {
+      "climate_days": 3653,
+      "temp_max_mean_c": 30.15,
+      "temp_max_abs_c": 45.2,
+      "temp_min_mean_c": 14.99,
+      "rh_mean_pct": 32.45,
+      "vpd_max_mean_kpa": 4.06,
+      "et0_mean_mm_day": 6.24,
+      "heat_days_gte_40c_total_10yr": 407,
+      "pm10_mean_ug_m3": 45.59,
+      "pm25_mean_ug_m3": 15.31,
+      "dust_mean_ug_m3": 60.15
+    }
+  }
+}

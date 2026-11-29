@@ -26,5 +26,6 @@ Backend/uploads/
 uploads/
 .mahsul-pids.json
 .aerova-qa/
+.git_local_backup/
 *.zip
 *.log

@@ -1,0 +1,46 @@
+[
+  {
+    "dataset_id": "D1",
+    "name": "Aalto/UC Davis Lettuce Biomass & Nutrient Solution (NFT)",
+    "source_url": "https://zenodo.org/records/16912088",
+    "doi": "10.5281/zenodo.16912088",
+    "download_date": "2026-11-28T11:01:16.305270+00:00",
+    "files": [],
+    "processing_status": "no_lightweight_tabular_files",
+    "license": "cc-by-4.0"
+  },
+  {
+    "dataset_id": "D4",
+    "name": "University of Liverpool Red Batavia Nutrient Ratio Experiment",
+    "source_url": "https://zenodo.org/records/17794636",
+    "doi": "10.5281/zenodo.17794636",
+    "download_date": "2026-11-28T11:01:17.783766+00:00",
+    "files": [
+      {
+        "filename": "Raw data Dosing Experiment.xlsx",
+        "size_bytes": 52889,
+        "sha256": "da7ce5d7da119706a197bcb71809f49965702bc4fcd03a3135cdf729e8d01165",
+        "path": "data\\raw\\research\\D4\\Raw data Dosing Experiment.xlsx"
+      }
+    ],
+    "processing_status": "downloaded",
+    "license": "cc-by-4.0"
+  },
+  {
+    "dataset_id": "D7",
+    "name": "Aeroponic Lettuce Airflow Trial",
+    "source_url": "https://zenodo.org/records/21300353",
+    "doi": "10.5281/zenodo.21300353",
+    "download_date": "2026-11-28T11:01:23.907705+00:00",
+    "files": [
+      {
+        "filename": "Dataset_Mendonca_et_al.xlsx",
+        "size_bytes": 35087,
+        "sha256": "019c705c56f153c0f1911745afc4601e155195c1fa94afa5fdf0de476b488c58",
+        "path": "data\\raw\\research\\D7\\Dataset_Mendonca_et_al.xlsx"
+      }
+    ],
+    "processing_status": "downloaded",
+    "license": "cc-by-4.0"
+  }
+]

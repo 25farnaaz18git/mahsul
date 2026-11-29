@@ -1,0 +1,63 @@
+[
+  {
+    "dataset_id": "REG-CLIMATE-01",
+    "name": "Saudi 6-City Historical Daily Climate (2016-2025)",
+    "source_url": "https://open-meteo.com/en/docs/historical-weather-api",
+    "license": "CC BY 4.0 (Open-Meteo)",
+    "download_date": "2026-11-28T11:17:46.533984+00:00",
+    "file_sha256": "a0c1b794972602165bfe906099d0877ffe52bb47b5f9abe1d6445e73fd6ee86e",
+    "row_count": 21918,
+    "column_count": 17,
+    "features": [
+      "time",
+      "temperature_2m_max",
+      "temperature_2m_min",
+      "temperature_2m_mean",
+      "relative_humidity_2m_max",
+      "relative_humidity_2m_min",
+      "relative_humidity_2m_mean",
+      "precipitation_sum",
+      "wind_speed_10m_max",
+      "shortwave_radiation_sum",
+      "vapour_pressure_deficit_max",
+      "et0_fao_evapotranspiration",
+      "city",
+      "region",
+      "latitude",
+      "longitude",
+      "source"
+    ],
+    "geographical_coverage": "Riyadh, Jeddah, Dammam, Abha, Tabuk, Hail (Saudi Arabia)",
+    "temporal_coverage": "2016-01-01 to 2025-12-31",
+    "missing_values_pct": 0.0,
+    "processing_status": "cleaned_csv",
+    "known_limitations": "Reanalysis/modelled outdoor weather; not indoor greenhouse measurements."
+  },
+  {
+    "dataset_id": "REG-AQ-01",
+    "name": "Saudi 6-City Air Quality & Dust (PM2.5, PM10, Dust, O3, NO2, SO2)",
+    "source_url": "https://open-meteo.com/en/docs/air-quality-api",
+    "license": "CC BY 4.0 (Open-Meteo)",
+    "download_date": "2026-11-28T11:17:46.721955+00:00",
+    "file_sha256": "0ca449a491a2a6fb24a0f4aef4d39794dc8df10b8ccd4bd6deb0e05d4150a027",
+    "row_count": 13968,
+    "column_count": 10,
+    "features": [
+      "time",
+      "pm10",
+      "pm2_5",
+      "ozone",
+      "nitrogen_dioxide",
+      "sulphur_dioxide",
+      "dust",
+      "city",
+      "region",
+      "source"
+    ],
+    "geographical_coverage": "Riyadh, Jeddah, Dammam, Abha, Tabuk, Hail (Saudi Arabia)",
+    "temporal_coverage": "Recent 92 days + 5-day forecast",
+    "missing_values_pct": 0.06,
+    "processing_status": "cleaned_csv",
+    "known_limitations": "Modelled atmospheric concentrations; air has no conventional pH."
+  }
+]

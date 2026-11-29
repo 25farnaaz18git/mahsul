@@ -1,0 +1,21 @@
+{
+  "D3": {
+    "status": "downloaded",
+    "links": [
+      "https://amsacta.unibo.it/id/eprint/8155/1/WaterUseEfficiency_VerticalFarms_Dataset.xlsx",
+      "https://amsacta.unibo.it/id/eprint/8155/2/WaterUseEfficiency_VerticalFarms_README.rtf"
+    ],
+    "files": [
+      {
+        "filename": "WaterUseEfficiency_VerticalFarms_Dataset.xlsx",
+        "bytes": 10243,
+        "sha256": "c4037d23ac8a7f162215e490975b98ef0bd1666dcbb9a5cd8ef1a2c5ea4e42e7"
+      }
+    ]
+  },
+  "D5": {
+    "status": "js_rendered_page_no_direct_file_url",
+    "filenames_detected": [],
+    "files": []
+  }
+}

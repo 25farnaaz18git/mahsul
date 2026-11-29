@@ -1,0 +1,23 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+*firebase-adminsdk*.json
+service-account*.json
+
+# Local data & uploads
+uploads/*
+!uploads/.gitkeep
+data/raw/*
+!data/raw/.gitkeep
+models/*.joblib
+*.log

@@ -1,0 +1,55 @@
+{
+  "model_id": "hydroponics_lettuce_biomass",
+  "version": "1.0.0",
+  "trained_at": "2026-11-28T11:15:11.220577+00:00",
+  "dataset_id": "D4",
+  "dataset_doi": "10.5281/zenodo.17794636",
+  "algorithm": "ridge_regression_alpha_10",
+  "target": "yield_component_fw_g",
+  "target_unit": "g/plant",
+  "supported_crops": [
+    "lettuce"
+  ],
+  "system_type": "hydroponics",
+  "features": [
+    "longest_leaf_mm",
+    "widest_leaf_mm",
+    "head_width_mm",
+    "leaf_number",
+    "treatment"
+  ],
+  "split_strategy": "Grouped holdout by tower_id (seed=42), n_train=303, n_test=82, n_groups=27 (6 held out)",
+  "metrics": {
+    "mean_baseline": {
+      "mae_g": 9.974,
+      "rmse_g": 12.442,
+      "r2": -0.0082
+    },
+    "ridge_regression_alpha_1": {
+      "mae_g": 5.829,
+      "rmse_g": 7.667,
+      "r2": 0.6172
+    },
+    "ridge_regression_alpha_10": {
+      "mae_g": 5.806,
+      "rmse_g": 7.661,
+      "r2": 0.6178
+    }
+  },
+  "selected_metrics": {
+    "mae_g": 5.806,
+    "rmse_g": 7.661,
+    "r2": 0.6178
+  },
+  "domain": {
+    "age_days": [
+      1.0,
+      35.0
+    ]
+  },
+  "limitations": [
+    "Trained on 28-day Red Batavia lettuce in vertical hydroponic towers (Liverpool D4).",
+    "Morphological inputs (leaf length/width/head width/leaf count) are required for full accuracy.",
+    "Do not apply to aeroponic systems or non-lettuce crops."
+  ]
+}
