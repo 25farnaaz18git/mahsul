@@ -125,7 +125,8 @@ def validate_and_normalize_observation(raw: dict) -> dict:
     if value is None:
         return result
 
-    if parameter in TEXT_STATUS_PARAMETERS and not isinstance(value, (int, float)):
+    # Handle text-only parameters (pump_status, mist_status, notes, any non-numeric string)
+    if parameter in TEXT_STATUS_PARAMETERS:
         text_val = str(value).strip()
         if not text_val:
             return result
@@ -137,10 +138,15 @@ def validate_and_normalize_observation(raw: dict) -> dict:
             result["value_text"] = text_val
         return result
 
+    # Try numeric coercion — if it fails for a non-text param, store as text and skip DB numeric column
     try:
         value = float(value)
     except (TypeError, ValueError):
-        raise ValueError(f"Non-numeric value for '{parameter}': {raw.get('value')}")
+        # Non-numeric value for a numeric parameter — store as text, skip value_num
+        text_val = str(value).strip()
+        if text_val:
+            result["value_text"] = text_val
+        return result
 
     original_value = value
     original_unit = unit
